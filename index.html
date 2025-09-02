@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Form</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: linear-gradient(135deg, #6a11cb, #2575fc); 
+      margin: 0; padding: 0; 
+      display: flex; justify-content: center; align-items: center; 
+      min-height: 100vh; 
+    }
+    .container { 
+      width: 100%; max-width: 420px; 
+      background: #fff; padding: 25px; 
+      border-radius: 12px; 
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2); 
+    }
+    h1 { 
+      text-align: center; 
+      margin-bottom: 20px; 
+      font-size: 26px; 
+      color: #2575fc;
+    }
+    label { 
+      margin-top: 12px; display: block; 
+      font-weight: bold; color: #333; 
+    }
+    input, select, textarea {
+      width: 100%; padding: 10px; margin-top: 6px;
+      border: 1px solid #ccc; border-radius: 6px; 
+      font-size: 14px; background: #f9f9ff; 
+      transition: 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #6a11cb;
+      box-shadow: 0 0 6px rgba(106,17,203,0.4);
+      background: #eef1ff;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    button { 
+      width: 100%; padding: 12px; 
+      margin-top: 18px; border: none; 
+      border-radius: 6px; font-size: 16px; font-weight: bold; 
+      color: white; 
+      background: linear-gradient(135deg, #6a11cb, #2575fc); 
+      cursor: pointer; transition: 0.3s;
+    }
+    button:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    }
+
+    /* ✅ Mobile Responsive */
+    @media (max-width: 600px) {
+      body { padding: 15px; }
+      .container { padding: 20px; }
+      h1 { font-size: 22px; }
+      input, select, textarea, button { font-size: 13px; padding: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Survey Form</h1>
+    <form id="surveyForm">
+      <label>Name:</label>
+      <input type="text" name="name" placeholder="Enter your name" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>Age:</label>
+      <input type="number" name="age" min="1" placeholder="Enter your age">
+
+      <label>Gender:</label>
+      <select name="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Qualification:</label>
+      <select name="qualification">
+        <option value="">Select</option>
+        <option>BE</option>
+        <option>BSC</option>
+        <option>ITI</option>
+      </select>
+
+      <label>Comments:</label>
+      <textarea name="comments" placeholder="Your feedback..."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("🎉 Thank you! Your response has been submitted.");
+    });
+  </script>
+</body>
+</html>
